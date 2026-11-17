@@ -32,6 +32,11 @@ const certificates = [
   { id: 18, alt: "ReWork AI Engineering Fundamentals Mini Course", img: "/images/certificate/rework-ai-engineering-fundamentals.jpg" },
   { id: 19, alt: "Saylor University CS302 Software Engineering", img: "/images/certificate/saylor-cs302-software-engineering.jpg" },
   { id: 20, alt: "Exhibition Division - Inauguration, Dies Natalis & Graduation Ceremony at Institut Teknologi Del (2025)", img: "/images/certificate/exhibition-division-institut-teknologi-del-2025.jpg" },
+  { id: 21, alt: "AWS Academy Graduate - Generative AI Foundations - Training Badge", img: "/images/certificate/aws-generative-ai-foundations.jpg" },
+  { id: 22, alt: "AWS Academy Graduate - Machine Learning Foundations - Training Badge", img: "/images/certificate/aws-machine-learning-foundations.jpg" },
+  { id: 23, alt: "Introduction To Cloud Computing - Digital Talent Scholarship 2026", img: "/images/certificate/introduction-to-cloud-computing.jpg" },
+  { id: 24, alt: "Fundamental of Computer Operator Technician - Nasional", img: "/images/certificate/computer-operator-technician-national.jpg" },
+  { id: 25, alt: "Huawei AI for Everyone - Digital Talent Academy 2026", img: "/images/certificate/huawei-ai-for-everyone.jpg" },
 ];
 
 export default function Certificates({ dict }: CertificatesProps) {
