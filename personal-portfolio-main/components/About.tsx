@@ -33,7 +33,7 @@ export default function About({ dict }: AboutProps) {
           {/* Frame Foto Utama */}
           <div className="relative aspect-[4/5] bg-white rounded-[32px] shadow-xl border border-brand-text/5 overflow-hidden z-10">
             <Image
-              src="/images/about.jpg"
+              src="/images/about-gabe.webp"
               alt="Profil"
               fill
               sizes="(max-width: 768px) 100vw, 384px"
