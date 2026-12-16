@@ -12,9 +12,12 @@ interface CertificatesProps {
 }
 
 const certificates = [
+  { id: 26, alt: "AWS Certified Developer - Associate", img: "/images/certificate/aws-certified-developer-associate.jpg" },
   { id: 15, alt: "Oracle AI Database Certified Foundations Associate", img: "/images/certificate/oracle-ai-database-foundations-associate.jpg" },
   { id: 16, alt: "Agentic AI Certified Foundations Associate", img: "/images/certificate/agentic-ai-foundations-associate.jpg" },
   { id: 17, alt: "Oracle Cloud Infrastructure Certified AI Foundations Associate", img: "/images/certificate/oracle-cloud-infrastructure-ai-foundations-associate.jpg" },
+  { id: 27, alt: "Oracle Fusion AI Agent Studio Certified Foundations Associate - Rel 26-2", img: "/images/certificate/oracle-fusion-ai-agent-studio-foundations-associate.jpg" },
+  { id: 28, alt: "NASA Space Telescope One Pixel Adoption Certificate", img: "/images/certificate/nasa-space-telescope-one-pixel.jpg" },
   { id: 1, alt: "Certificate 1", img: "images/certificate/Starting Programming with Python.png" },
   { id: 2, alt: "Certificate 2", img: "images/certificate/Starting Programming with C.png" },
   { id: 3, alt: "Certificate 3", img: "images/certificate/Scientific Computing with Python.png" },
