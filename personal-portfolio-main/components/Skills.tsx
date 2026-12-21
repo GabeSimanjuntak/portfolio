@@ -84,6 +84,7 @@ const topRowSkills = [
   { name: "Next.js", href: "https://nextjs.org/docs", img: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg" },
   { name: "Flutter", href: "https://docs.flutter.dev/", img: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flutter/flutter-original.svg" },
   { name: "Dart", href: "https://dart.dev/guides", img: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dart/dart-original.svg" },
+  { name: "Python", href: "https://docs.python.org/3/", img: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" },
   { name: "PyTorch", href: "https://pytorch.org/docs/stable/index.html", img: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pytorch/pytorch-original.svg" },
   { name: "Pandas", href: "https://pandas.pydata.org/docs/", img: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pandas/pandas-original.svg" },
   { name: "TensorFlow", href: "https://www.tensorflow.org/guide", img: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tensorflow/tensorflow-original.svg" },
@@ -91,6 +92,9 @@ const topRowSkills = [
   { name: "Matplotlib", href: "https://matplotlib.org/stable/users/index.html", img: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/matplotlib/matplotlib-original.svg" },
   { name: "Seaborn", href: "https://seaborn.pydata.org/tutorial.html", img: "/images/skills/seaborn.png" },
   { name: "SciPy", href: "https://docs.scipy.org/doc/scipy/", img: "/images/skills/scipy.png" },
+  { name: "HTML", href: "https://developer.mozilla.org/docs/Web/HTML", img: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" },
+  { name: "CSS", href: "https://developer.mozilla.org/docs/Web/CSS", img: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" },
+  { name: "JavaScript", href: "https://developer.mozilla.org/docs/Web/JavaScript", img: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" },
 ];
 
 const bottomRowSkills = [
@@ -108,6 +112,11 @@ const bottomRowSkills = [
   { name: "Docker", href: "https://docs.docker.com/", img: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" },
   { name: "FastAPI", href: "https://fastapi.tiangolo.com/", img: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg" },
   { name: "Optuna", href: "https://optuna.readthedocs.io/", img: "/images/skills/optuna.png" },
+  { name: "Google Gemini API", href: "https://ai.google.dev/gemini-api/docs", img: "https://cdn.simpleicons.org/googlegemini/8E75B2" },
+  { name: "Google GenAI SDK", href: "https://googleapis.github.io/js-genai/", img: "https://cdn.simpleicons.org/google/4285F4" },
+  { name: "Framer Motion", href: "https://motion.dev/docs/react", img: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/framer/framer-original.svg" },
+  { name: "Vercel", href: "https://vercel.com/docs", img: "https://cdn.simpleicons.org/vercel/737373" },
+  { name: "MDX", href: "https://mdxjs.com/docs/", img: "https://cdn.simpleicons.org/mdx/1B1F24" },
 ];
 
 export default function Skills({ dict, locale }: SkillsProps) {
@@ -126,27 +135,59 @@ export default function Skills({ dict, locale }: SkillsProps) {
   const [githubStatsError, setGithubStatsError] = useState(false);
 
   useEffect(() => {
-    const controller = new AbortController();
-    fetch("https://github-contributions-api.jogruber.de/v4/GabeSimanjuntak?y=all", {
-      signal: controller.signal,
-    })
-      .then((response) => {
+    let active = true;
+    let lastFetchAt = 0;
+    let hasLoaded = false;
+    let controller: AbortController | null = null;
+
+    const loadContributions = async () => {
+      if (!active || document.visibilityState === "hidden" || controller) return;
+      const request = new AbortController();
+      controller = request;
+
+      try {
+        const response = await fetch(
+          `https://github-contributions-api.jogruber.de/v4/GabeSimanjuntak?y=all&t=${Date.now()}`,
+          { signal: request.signal, cache: "no-store" },
+        );
         if (!response.ok) throw new Error("GitHub contributions could not be loaded");
-        return response.json() as Promise<ContributionsResponse>;
-      })
-      .then((data) => {
+        const data = await response.json() as ContributionsResponse;
         if (!data.total || !Array.isArray(data.contributions)) throw new Error("Invalid contributions response");
+
+        if (!active) return;
+        hasLoaded = true;
         setContributionData(data);
+        setContributionsError(false);
         const latestYear = Object.keys(data.total).sort((a, b) => Number(b) - Number(a))[0];
         if (latestYear) setSelectedYear((current) => current in data.total ? current : latestYear);
-      })
-      .catch((error: unknown) => {
+      } catch (error: unknown) {
         if (error instanceof Error && error.name === "AbortError") return;
-        setContributionsError(true);
-      })
-      .finally(() => setContributionsLoading(false));
+        if (active && !hasLoaded) setContributionsError(true);
+      } finally {
+        lastFetchAt = Date.now();
+        if (controller === request) controller = null;
+        if (active) setContributionsLoading(false);
+      }
+    };
 
-    return () => controller.abort();
+    const refreshIfStale = () => {
+      if (document.visibilityState === "visible" && Date.now() - lastFetchAt >= 60_000) {
+        void loadContributions();
+      }
+    };
+
+    void loadContributions();
+    const refreshTimer = window.setInterval(refreshIfStale, 5 * 60_000);
+    document.addEventListener("visibilitychange", refreshIfStale);
+    window.addEventListener("focus", refreshIfStale);
+
+    return () => {
+      active = false;
+      controller?.abort();
+      window.clearInterval(refreshTimer);
+      document.removeEventListener("visibilitychange", refreshIfStale);
+      window.removeEventListener("focus", refreshIfStale);
+    };
   }, []);
 
   useEffect(() => {
@@ -582,10 +623,10 @@ export default function Skills({ dict, locale }: SkillsProps) {
           100% { transform: translateX(0); }
         }
         .animate-scroll {
-          animation: scroll 55s linear infinite;
+          animation: scroll 75s linear infinite;
         }
         .animate-scroll-reverse {
-          animation: scroll-reverse 55s linear infinite;
+          animation: scroll-reverse 75s linear infinite;
         }
         .pause-on-hover:hover {
           animation-play-state: paused;
@@ -640,4 +681,6 @@ function SkillCard({ skill }: { skill: { name: string; img: string } }) {
     </motion.div>
   );
 }
+
+
 

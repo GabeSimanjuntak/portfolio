@@ -5,6 +5,15 @@ import { motion } from "framer-motion";
 // Fungsi pemetaan Tag ke URL Logo Devicon
 const getTechIcon = (tag: string) => {
   const icons: Record<string, string> = {
+    "Next.js 16": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg",
+    "React 19": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg",
+    TypeScript: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg",
+    "Framer Motion": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/framer/framer-original.svg",
+    MDX: "https://cdn.simpleicons.org/mdx/1B1F24",
+    JavaScript: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg",
+    "Google Gemini API": "https://cdn.simpleicons.org/googlegemini/8E75B2",
+    "Google GenAI SDK": "https://cdn.simpleicons.org/google/4285F4",
+    Vercel: "https://cdn.simpleicons.org/vercel/737373",
     Laravel:
       "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/laravel/laravel-original.svg",
     ReactJS:
@@ -110,3 +119,5 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
     </motion.div>
   );
 }
+
+

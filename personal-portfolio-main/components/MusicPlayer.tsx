@@ -2,17 +2,30 @@
 
 import { useEffect } from "react";
 
-const trackSource = "/music/a-sorrowful-reunion-instrumental.mp3";
+const tracks = [
+  "/music/a-sorrowful-reunion-instrumental.mp3",
+  "/music/yahya-keepyousafe-instrumental.mp3",
+];
 
 // Keep the same audio instance while locale navigation remounts the layout.
 let sharedAudio: HTMLAudioElement | null = null;
+let currentTrackIndex = 0;
 
 function getSharedAudio() {
   if (!sharedAudio) {
-    sharedAudio = new Audio(trackSource);
+    sharedAudio = new Audio(tracks[currentTrackIndex]);
     sharedAudio.preload = "auto";
-    sharedAudio.loop = true;
+    sharedAudio.loop = false;
     sharedAudio.volume = 0.35;
+    sharedAudio.addEventListener("ended", () => {
+      currentTrackIndex = (currentTrackIndex + 1) % tracks.length;
+      if (!sharedAudio) return;
+      sharedAudio.src = tracks[currentTrackIndex];
+      sharedAudio.load();
+      void sharedAudio.play().catch(() => {
+        // Browser autoplay rules may require another user interaction.
+      });
+    });
   }
   return sharedAudio;
 }

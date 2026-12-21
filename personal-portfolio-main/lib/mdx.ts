@@ -74,9 +74,14 @@ export function getAllProjects(locale: string = "id"): Project[] {
   }
 
   const files = fs.readdirSync(contentDirectory).sort((a, b) => {
-    const featuredProject = "desataonmarisi.mdx";
-    if (a === featuredProject) return -1;
-    if (b === featuredProject) return 1;
+    const featuredProjects = ["sela.mdx", "personal-portfolio.mdx", "desataonmarisi.mdx"];
+    const rankA = featuredProjects.indexOf(a);
+    const rankB = featuredProjects.indexOf(b);
+    if (rankA !== -1 || rankB !== -1) {
+      if (rankA === -1) return 1;
+      if (rankB === -1) return -1;
+      return rankA - rankB;
+    }
     return a.localeCompare(b);
   });
 
@@ -137,3 +142,5 @@ export function getProjectBySlug(
     content,
   };
 }
+
+

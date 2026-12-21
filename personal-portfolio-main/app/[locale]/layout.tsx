@@ -6,6 +6,7 @@ import Preloader from "@/components/Preloader";
 import ClientEffects from "@/components/effects/ClientEffects";
 import { Locale } from "@/lib/dictionary";
 import MusicPlayer from "@/components/MusicPlayer";
+import AnimatedFavicon from "@/components/AnimatedFavicon";
 import Footer from "@/components/Footer";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -66,6 +67,7 @@ export default async function RootLayout({
         {/* 2. PERUBAHAN DISINI: Tambahkan 'as Locale' agar komponen Navbar tetap aman */}
         <Navbar locale={locale as Locale} />
         <MusicPlayer />
+        <AnimatedFavicon />
 
         <main className="pt-14 min-h-screen px-6 md:px-12 max-w-6xl mx-auto w-full overflow-x-hidden">
           {children}
@@ -75,3 +77,4 @@ export default async function RootLayout({
     </html>
   );
 }
+
