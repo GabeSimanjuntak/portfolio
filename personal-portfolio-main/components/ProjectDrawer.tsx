@@ -8,6 +8,11 @@ import { X, ExternalLink, Code2 } from "lucide-react";
 const getTechIcon = (tag: string) => {
 const icons: Record<string, string> = {
     "Next.js 16": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg",
+    "Next.js": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg",
+    React: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg",
+    SQLite: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqlite/sqlite-original.svg",
+    "Laravel Sanctum": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/laravel/laravel-original.svg",
+    "REST API": "/images/skills/rest-api.svg",
     "React 19": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg",
     TypeScript: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg",
     "Framer Motion": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/framer/framer-original.svg",
@@ -187,5 +192,7 @@ export default function ProjectDrawer({ isOpen, onClose, project, dict }: Projec
     </AnimatePresence>
   );
 }
+
+
 
 
