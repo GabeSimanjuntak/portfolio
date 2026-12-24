@@ -74,7 +74,7 @@ export function getAllProjects(locale: string = "id"): Project[] {
   }
 
   const files = fs.readdirSync(contentDirectory).sort((a, b) => {
-    const featuredProjects = ["sela.mdx", "personal-portfolio.mdx", "studyflow.mdx", "classmate.mdx", "smartroute.mdx", "dental-caries-detection.mdx", "desataonmarisi.mdx"];
+    const featuredProjects = ["sela.mdx", "personal-portfolio.mdx", "studyflow.mdx", "classmate.mdx", "smartroute.mdx", "dental-caries-detection.mdx", "oil-palm-ffb.mdx", "desataonmarisi.mdx"];
     const rankA = featuredProjects.indexOf(a);
     const rankB = featuredProjects.indexOf(b);
     if (rankA !== -1 || rankB !== -1) {
@@ -142,6 +142,7 @@ export function getProjectBySlug(
     content,
   };
 }
+
 
 
 
